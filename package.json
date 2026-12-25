@@ -9,9 +9,11 @@
     "dev:client": "npm run dev --prefix client",
     "start": "npm run start --prefix server",
     "build": "npm run build --prefix client",
-    "test:acceptance": "node server/test_acceptance.js"
+    "test:acceptance": "node server/test_acceptance.js",
+    "backup:db": "node server/scripts/backup_db.js"
   },
   "devDependencies": {
-    "concurrently": "^9.1.2"
+    "concurrently": "^9.1.2",
+    "docx": "^9.15.4"
   }
 }

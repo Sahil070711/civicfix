@@ -28,6 +28,10 @@ async function apiRequest(endpoint, options = {}) {
 }
 
 async function runAcceptanceTests() {
+    if (process.env.NODE_ENV === 'production') {
+        console.error('REFUSED: test_acceptance.js must never be executed in production.');
+        process.exit(1);
+    }
     console.log('====================================================');
     console.log('CIVICFIX PHASE 10: FINAL ACCEPTANCE TESTS');
     console.log('====================================================\n');

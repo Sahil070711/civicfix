@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import api from '../api/axios';
 
 const ISSUE_TEMPLATES = [
@@ -106,19 +106,24 @@ const DEFAULT_CATEGORY_OPTIONS = [
 
 const CreateComplaint = () => {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const rawLat = searchParams.get('lat');
+  const rawLng = searchParams.get('lng');
+  const validLat = rawLat !== null && Number.isFinite(Number(rawLat)) && Number(rawLat) >= -90 && Number(rawLat) <= 90 ? String(Number(rawLat).toFixed(6)) : '';
+  const validLng = rawLng !== null && Number.isFinite(Number(rawLng)) && Number(rawLng) >= -180 && Number(rawLng) <= 180 ? String(Number(rawLng).toFixed(6)) : '';
   const [formData, setFormData] = useState({
     title: '',
     description: '',
     category: '',
-    latitude: '',
-    longitude: '',
+    latitude: validLat,
+    longitude: validLng,
     address: ''
   });
   const [image, setImage] = useState(null);
   const [imagePreview, setImagePreview] = useState(null);
   const [loading, setLoading] = useState(false);
   const [locating, setLocating] = useState(false);
-  const [locationSuccess, setLocationSuccess] = useState(false);
+  const [locationSuccess, setLocationSuccess] = useState(Boolean(validLat && validLng));
   const [departments, setDepartments] = useState([]);
   const [activeTemplate, setActiveTemplate] = useState(null);
 

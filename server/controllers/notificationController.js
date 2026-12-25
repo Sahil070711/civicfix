@@ -3,25 +3,26 @@ const Notification = require('../models/Notification');
 // @desc    Get user notifications
 // @route   GET /api/notifications
 // @access  Private
-exports.getNotifications = async (req, res) => {
+exports.getNotifications = async (req, res, next) => {
     try {
         const notifications = await Notification.find({ user: req.user.id })
             .sort('-createdAt')
+            .limit(50)
             .populate('relatedComplaint', 'title status');
 
         res.status(200).json({
             success: true,
-            data: notifications
+            data: notifications,
         });
     } catch (error) {
-        res.status(500).json({ success: false, message: error.message });
+        next(error);
     }
 };
 
 // @desc    Mark all notifications as read
 // @route   PUT /api/notifications/read
 // @access  Private
-exports.markAsRead = async (req, res) => {
+exports.markAsRead = async (req, res, next) => {
     try {
         await Notification.updateMany(
             { user: req.user.id, isRead: false },
@@ -29,6 +30,6 @@ exports.markAsRead = async (req, res) => {
         );
         res.status(200).json({ success: true });
     } catch (error) {
-        res.status(500).json({ success: false, message: error.message });
+        next(error);
     }
 };
